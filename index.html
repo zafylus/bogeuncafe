@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>보건카페 - 지친 하루를 위한 달콤한 마음 처방전</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Pretendard / Noto Sans KR & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#12100E',
+                            900: '#191613',
+                            850: '#211D18',
+                            800: '#2A251F',
+                        },
+                        gold: {
+                            100: '#FBF3DC',
+                            200: '#F3DFAA',
+                            300: '#E6C575',
+                            400: '#D9AE4E',
+                            500: '#C69736',
+                            600: '#A67A22',
+                        },
+                        warmcream: '#F5EFE6',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian-950 text-warmcream font-sans antialiased selection:bg-gold-400 selection:text-obsidian-950">
+
+    <!-- 상단 내비게이션 바 (모바일 & 데스크톱 반응형) -->
+    <header class="sticky top-0 z-50 bg-obsidian-950/90 backdrop-blur-md border-b border-gold-500/20 shadow-md shadow-black/40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- 로고 -->
+            <a href="#home" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-300 to-gold-500 text-obsidian-950 flex items-center justify-center shadow-sm shadow-gold-500/30 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-kit-medical text-lg"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-warmcream">보건카페</span>
+                <span class="hidden sm:inline-block text-xs font-medium bg-gold-500/15 text-gold-300 border border-gold-500/30 px-2.5 py-0.5 rounded-full">1020 힐링 처방소</span>
+            </a>
+
+            <!-- 데스크톱 메뉴 (순서: 메뉴 -> 오시는 길 -> 리뷰 -> 문의) -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-300">
+                <a href="#menu" class="hover:text-gold-300 transition-colors">오늘의 처방 메뉴</a>
+                <a href="#location" class="hover:text-gold-300 transition-colors">오시는 길</a>
+                <a href="#reviews" class="hover:text-gold-300 transition-colors">방문자 리뷰</a>
+                <a href="#contact" class="hover:text-gold-300 transition-colors">문의 & 처방 신청</a>
+            </nav>
+
+            <!-- 모바일 햄버거 버튼 -->
+            <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" class="md:hidden p-2.5 rounded-xl text-gold-300 hover:bg-obsidian-800 transition-colors">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900 border-b border-gold-500/20 px-4 pt-2 pb-4 space-y-1 shadow-xl">
+            <a href="#menu" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-warmcream hover:bg-obsidian-800 hover:text-gold-300">오늘의 처방 메뉴</a>
+            <a href="#location" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-warmcream hover:bg-obsidian-800 hover:text-gold-300">오시는 길</a>
+            <a href="#reviews" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-warmcream hover:bg-obsidian-800 hover:text-gold-300">방문자 리뷰</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-warmcream hover:bg-obsidian-800 hover:text-gold-300">문의 & 처방 신청</a>
+        </div>
+    </header>
+
+    <!-- 1. 첫 화면 (Hero Section) -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-obsidian-900 via-obsidian-950 to-obsidian-950 pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 border-b border-gold-500/15">
+        <!-- 은은한 따뜻한 금빛 조명 효과 -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[320px] rounded-full bg-gold-500/10 blur-3xl"></div>
+
+        <div class="relative max-w-4xl mx-auto text-center">
+            <!-- 상단 배지 -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian-850 border border-gold-500/35 shadow-sm mb-6">
+                <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                <span class="text-xs sm:text-sm font-semibold text-gold-300">고등학생 바리스타가 운영하는 마음 보건실</span>
+            </div>
+
+            <!-- 메인 타이틀 & 한 줄 소개 -->
+            <h1 class="text-3xl sm:text-5xl font-black text-warmcream leading-snug sm:leading-tight tracking-tight mb-6">
+                “지친 하루, 달콤한 처방이 필요할 땐<br class="hidden sm:inline">
+                <span class="text-gold-400 underline decoration-gold-500/40 decoration-4 underline-offset-4">보건 카페</span>로 오세요.”
+            </h1>
+
+            <p class="max-w-xl mx-auto text-base sm:text-lg text-stone-300 leading-relaxed mb-9">
+                시험 기간의 묵직한 피로, 과제와 취업 고민으로 지친 <strong class="text-gold-200">10대·20대</strong>를 위한 아지트!<br class="hidden sm:inline">
+                부담 없는 학생 가격으로 달콤하고 따뜻한 휴식을 처방해 드립니다.
+            </p>
+
+            <!-- CTA 버튼 그룹 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <a href="#menu" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-obsidian-950 font-extrabold text-base shadow-lg shadow-gold-500/20 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-prescription-bottle-medical"></i>
+                    <span>처방 메뉴 보러가기</span>
+                </a>
+                <a href="#location" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-obsidian-850 hover:bg-obsidian-800 text-gold-200 border border-gold-500/30 font-semibold text-base transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-location-dot text-gold-400"></i>
+                    <span>위치 확인하기</span>
+                </a>
+            </div>
+
+            <!-- 핵심 키워드 카드 3개 -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-5 max-w-2xl mx-auto mt-12 pt-8 border-t border-gold-500/20">
+                <div class="bg-obsidian-900/90 rounded-2xl p-3 sm:p-4 border border-gold-500/20">
+                    <div class="text-gold-400 font-extrabold text-sm sm:text-lg">1020 맞춤</div>
+                    <div class="text-xs text-stone-400 mt-0.5">학업·일상 스트레스 케어</div>
+                </div>
+                <div class="bg-obsidian-900/90 rounded-2xl p-3 sm:p-4 border border-gold-500/20">
+                    <div class="text-gold-400 font-extrabold text-sm sm:text-lg">착한 가격</div>
+                    <div class="text-xs text-stone-400 mt-0.5">2,000원 ~ 3,000원대</div>
+                </div>
+                <div class="bg-obsidian-900/90 rounded-2xl p-3 sm:p-4 border border-gold-500/20">
+                    <div class="text-gold-400 font-extrabold text-sm sm:text-lg">맞춤 처방전</div>
+                    <div class="text-xs text-stone-400 mt-0.5">기분별 음료·디저트 추천</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 메뉴 섹션 (오늘의 처방전) -->
+    <section id="menu" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-xs font-bold tracking-wider uppercase text-gold-300 bg-gold-500/15 border border-gold-500/30 px-3 py-1 rounded-full">PRESCRIPTION MENU</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-warmcream mt-3">오늘의 달콤한 처방 메뉴</h2>
+            <p class="text-stone-400 text-sm sm:text-base mt-2">지금 내 기분과 컨디션에 딱 맞는 메뉴를 선택해 보세요.</p>
+        </div>
+
+        <!-- 메뉴 카드 그리드 (3종) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- 메뉴 1: 피로회복 자몽에이드 -->
+            <article class="bg-obsidian-900 rounded-3xl border border-gold-500/25 shadow-lg shadow-black/40 hover:border-gold-400/60 transition-all overflow-hidden flex flex-col">
+                <div class="relative h-48 bg-obsidian-800 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1720009048806-972c14812bd7?q=80&w=847&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="피로회복 자몽에이드" onerror="this.onerror=null; this.src='https://placehold.co/600x400/2A251F/E6C575?text=%ED%94%BC%EB%A1%9C%ED%9A%8C%EB%B3%B5+%EC%9E%90%EB%AA%BD%EC%97%90%EC%9D%B4%EB%93%9C';" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    <span class="absolute top-3.5 left-3.5 bg-obsidian-950/85 backdrop-blur-sm text-gold-300 border border-gold-500/30 text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                        #졸음퇴치 #비타민충전
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-warmcream">피로회복 자몽에이드</h3>
+                            <span class="text-lg font-extrabold text-gold-400 whitespace-nowrap">2,500원</span>
+                        </div>
+                        <p class="text-sm text-stone-300 leading-relaxed mb-4">
+                            밤샘 공부와 시험 기간에 무거워진 눈꺼풀을 번쩍 띄워주는 상큼 톡톡 시그니처 에이드입니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gold-500/15 flex items-center justify-between">
+                        <span class="text-xs text-stone-400 font-medium">처방 대상: 졸음·만성피로</span>
+                        <button type="button" onclick="selectPrescription('피로회복 자몽에이드 (2,500원)')" class="text-xs font-bold text-obsidian-950 bg-gold-400 hover:bg-gold-300 px-3 py-2 rounded-xl transition-colors">
+                            이 메뉴 찜하기 <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 메뉴 2: 마음진정 캐모마일 티 -->
+            <article class="bg-obsidian-900 rounded-3xl border border-gold-500/25 shadow-lg shadow-black/40 hover:border-gold-400/60 transition-all overflow-hidden flex flex-col">
+                <div class="relative h-48 bg-obsidian-800 overflow-hidden">
+                    <img src="https://plus.unsplash.com/premium_photo-1730985579391-790fffbb17c1?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="마음진정 캐모마일 티" onerror="this.onerror=null; this.src='https://placehold.co/600x400/2A251F/E6C575?text=%EB%A7%88%EC%9D%8C%EC%A7%84%EC%A0%95+%EC%BA%90%EB%AA%A8%EB%A7%88%EC%9D%BC+%ED%8B%B0';" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    <span class="absolute top-3.5 left-3.5 bg-obsidian-950/85 backdrop-blur-sm text-gold-300 border border-gold-500/30 text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                        #긴장완화 #꿀잠예약
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-warmcream">마음진정 캐모마일 티</h3>
+                            <span class="text-lg font-extrabold text-gold-400 whitespace-nowrap">2,000원</span>
+                        </div>
+                        <p class="text-sm text-stone-300 leading-relaxed mb-4">
+                            발표·면접·시험 전 두근거리는 긴장과 예민해진 마음을 은은한 꽃향기로 따뜻하게 다독여 줍니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gold-500/15 flex items-center justify-between">
+                        <span class="text-xs text-stone-400 font-medium">처방 대상: 불안·스트레스</span>
+                        <button type="button" onclick="selectPrescription('마음진정 캐모마일 티 (2,000원)')" class="text-xs font-bold text-obsidian-950 bg-gold-400 hover:bg-gold-300 px-3 py-2 rounded-xl transition-colors">
+                            이 메뉴 찜하기 <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 메뉴 3: 당충전 처방 브라우니 -->
+            <article class="bg-obsidian-900 rounded-3xl border border-gold-500/25 shadow-lg shadow-black/40 hover:border-gold-400/60 transition-all overflow-hidden flex flex-col">
+                <div class="relative h-48 bg-obsidian-800 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1636743715220-d8f8dd900b87?q=80&w=685&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="당충전 처방 브라우니" onerror="this.onerror=null; this.src='https://placehold.co/600x400/2A251F/E6C575?text=%EB%8B%B9%EC%B6%A9%EC%A0%84+%EC%B2%98%EB%B0%A9+%EB%B8%8C%EB%9D%BC%EC%9A%B0%EB%8B%88';" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    <span class="absolute top-3.5 left-3.5 bg-obsidian-950/85 backdrop-blur-sm text-gold-300 border border-gold-500/30 text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                        #꾸덕초코 #기분전환
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-warmcream">당충전 처방 브라우니</h3>
+                            <span class="text-lg font-extrabold text-gold-400 whitespace-nowrap">3,000원</span>
+                        </div>
+                        <p class="text-sm text-stone-300 leading-relaxed mb-4">
+                            “아, 오늘 진짜 당 떨어진다…” 싶을 때 한 입 베어 물면 행복 호르몬이 뿜뿜하는 진한 수제 브라우니입니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gold-500/15 flex items-center justify-between">
+                        <span class="text-xs text-stone-400 font-medium">처방 대상: 우울감·당부족</span>
+                        <button type="button" onclick="selectPrescription('당충전 처방 브라우니 (3,000원)')" class="text-xs font-bold text-obsidian-950 bg-gold-400 hover:bg-gold-300 px-3 py-2 rounded-xl transition-colors">
+                            이 메뉴 찜하기 <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- 찜한 메뉴 알림 바 (선택 시 표시) -->
+        <div id="picked-banner" class="hidden mt-8 bg-obsidian-850 border border-gold-400/50 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <span class="w-9 h-9 rounded-full bg-gold-400 text-obsidian-950 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+                <div>
+                    <p class="text-xs text-gold-300 font-semibold">방문 전 미리 찜한 처방 메뉴</p>
+                    <p id="picked-menu-name" class="text-sm sm:text-base font-bold text-warmcream"></p>
+                </div>
+            </div>
+            <a href="#contact" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-obsidian-950 text-xs sm:text-sm font-bold transition-colors">
+                문의란에 바로 담기
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. 오시는 길 섹션 -->
+    <section id="location" class="py-16 sm:py-24 px-4 sm:px-6 bg-obsidian-900 border-y border-gold-500/15">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-wider uppercase text-gold-300 bg-gold-500/15 border border-gold-500/30 px-3 py-1 rounded-full">LOCATION & HOURS</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-warmcream mt-3">보건카페 오시는 길</h2>
+                <p class="text-stone-400 text-sm sm:text-base mt-2">하교길, 공강 시간, 학원 가기 전 언제든 편하게 들러주세요.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- 구글 지도 카드 -->
+                <div class="bg-obsidian-850 rounded-3xl border border-gold-500/25 p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-gold-300 bg-obsidian-950 px-3 py-1 rounded-full border border-gold-500/30">
+                            <i class="fa-solid fa-map-pin mr-1 text-gold-400"></i> 보건카페 위치 지도
+                        </span>
+                        <span class="text-xs text-stone-400">청춘역 2번 출구 도보 3분</span>
+                    </div>
+
+                    <!-- 반응형 지도 래퍼 (모바일 화면 너비 맞춤) -->
+                    <div class="my-2 w-full overflow-hidden rounded-2xl border border-gold-500/25 shadow-inner bg-obsidian-950 [&_iframe]:w-full [&_iframe]:max-w-full [&_iframe]:h-64 sm:[&_iframe]:h-80 [&_iframe]:block">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x3568e91c8949b929%3A0x722c78b02531e2f8!2z67aA7IKw67O06rG06rOg65Ox7ZWZ6rWQ!5e0!3m2!1sko!2skr!4v1797212375220!5m2!1sko!2skr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5 mt-3">
+                        <button type="button" onclick="copyAddress()" class="flex-1 py-3 px-4 rounded-xl bg-obsidian-950 hover:bg-obsidian-800 text-gold-200 border border-gold-500/35 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-copy text-gold-400"></i>
+                            <span>도로명 주소 복사하기</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 상세 운영 정보 카드 -->
+                <div class="bg-obsidian-850 rounded-3xl border border-gold-500/25 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-2xl bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-warmcream text-base">주소</h3>
+                                <p id="cafe-address" class="text-stone-300 text-sm sm:text-base mt-1">서울특별시 청춘구 힐링로 1020, 2층 보건카페</p>
+                                <p class="text-xs text-stone-400 mt-1">청춘고등학교 도보 3분 / 청춘역 2번 출구 인근</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-2xl bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-warmcream text-base">운영 시간</h3>
+                                <ul class="text-stone-300 text-sm sm:text-base mt-1 space-y-1">
+                                    <li><span class="font-semibold text-gold-200">평일 (방과 후):</span> 15:30 ~ 21:00</li>
+                                    <li><span class="font-semibold text-gold-200">주말 (토·일):</span> 11:00 ~ 21:00</li>
+                                    <li class="text-xs text-gold-400 font-medium pt-0.5">* 시험 기간에는 22:00까지 연장 운영합니다!</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-2xl bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-warmcream text-base">편의 시설 안내</h3>
+                                <p class="text-stone-300 text-sm mt-1">전 좌석 콘센트 구비 · 무료 초고속 Wi-Fi · 조용한 스터디존 & 수다 힐링존 분리 운영</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-obsidian-950/80 rounded-2xl p-4 border border-gold-500/25 text-xs sm:text-sm text-stone-300 flex items-center gap-3">
+                        <i class="fa-solid fa-id-card text-gold-400 text-lg"></i>
+                        <span>학생증 지참 후 첫 방문 시 <strong class="text-gold-300">귀여운 응원 스티커 처방전</strong>을 무료로 드려요!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 리뷰 섹션 (신규 추가: 메뉴 → 오시는 길 → 리뷰 → 문의 순서) -->
+    <section id="reviews" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-xs font-bold tracking-wider uppercase text-gold-300 bg-gold-500/15 border border-gold-500/30 px-3 py-1 rounded-full">GUEST REVIEWS</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-warmcream mt-3">다녀간 손님들의 처방 후기</h2>
+            <p class="text-stone-400 text-sm sm:text-base mt-2">따뜻한 위로와 달콤한 에너지를 충전하고 간 1020 손님들의 실제 이야기입니다.</p>
+        </div>
+
+        <!-- 리뷰 카드 그리드 -->
+        <div id="review-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <!-- 리뷰 1 -->
+            <article class="bg-obsidian-900 rounded-3xl border border-gold-500/25 p-6 flex flex-col justify-between shadow-lg shadow-black/30">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-1 text-gold-400 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-gold-300 bg-gold-500/10 px-2.5 py-0.5 rounded-full">피로회복 자몽에이드</span>
+                    </div>
+                    <p class="text-sm text-stone-200 leading-relaxed mb-4">
+                        “중간고사 기간이라 매일 야자하고 지쳐 있었는데, 자몽에이드 한 잔 마시니 잠이 확 깨요! 조명도 따뜻해서 마음까지 편해집니다.”
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between text-xs text-stone-400">
+                    <span class="font-bold text-gold-200">고2 이과생</span>
+                    <span>방문 인증 손님</span>
+                </div>
+            </article>
+
+            <!-- 리뷰 2 -->
+            <article class="bg-obsidian-900 rounded-3xl border border-gold-500/25 p-6 flex flex-col justify-between shadow-lg shadow-black/30">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-1 text-gold-400 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-gold-300 bg-gold-500/10 px-2.5 py-0.5 rounded-full">당충전 처방 브라우니</span>
+                    </div>
+                    <p class="text-sm text-stone-200 leading-relaxed mb-4">
+                        “3,000원이라는 게 믿기지 않을 정도로 브라우니가 엄청 꾸덕하고 진해요. 우울했던 기분이 한 입 만에 바로 풀렸어요!”
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between text-xs text-stone-400">
+                    <span class="font-bold text-gold-200">스무살 취준생</span>
+                    <span>방문 인증 손님</span>
+                </div>
+            </article>
+
+            <!-- 리뷰 3 -->
+            <article class="bg-obsidian-900 rounded-3xl border border-gold-500/25 p-6 flex flex-col justify-between shadow-lg shadow-black/30">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-1 text-gold-400 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-gold-300 bg-gold-500/10 px-2.5 py-0.5 rounded-full">마음진정 캐모마일 티</span>
+                    </div>
+                    <p class="text-sm text-stone-200 leading-relaxed mb-4">
+                        “면접 준비하면서 긴장을 너무 많이 했는데 따뜻한 캐모마일 티랑 응원 스티커 처방전 덕분에 큰 힘을 얻고 갔습니다.”
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between text-xs text-stone-400">
+                    <span class="font-bold text-gold-200">대학 새내기</span>
+                    <span>방문 인증 손님</span>
+                </div>
+            </article>
+        </div>
+
+        <!-- 한 줄 리뷰 남기기 박스 (현재 세션 내 즉시 반영) -->
+        <div class="bg-obsidian-900/90 rounded-3xl border border-gold-500/25 p-5 sm:p-7">
+            <h3 class="text-base sm:text-lg font-bold text-warmcream mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-pen-nib text-gold-400"></i>
+                <span>나도 한 줄 처방 후기 남기기</span>
+            </h3>
+            <form id="review-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <input type="text" id="review-author" required placeholder="닉네임 (예: 고3 수험생)" class="sm:col-span-3 px-4 py-3 rounded-xl bg-obsidian-950 border border-gold-500/25 text-warmcream placeholder-stone-500 focus:outline-none focus:border-gold-400 text-sm">
+                <select id="review-menu" class="sm:col-span-3 px-4 py-3 rounded-xl bg-obsidian-950 border border-gold-500/25 text-warmcream focus:outline-none focus:border-gold-400 text-sm">
+                    <option value="피로회복 자몽에이드">피로회복 자몽에이드</option>
+                    <option value="마음진정 캐모마일 티">마음진정 캐모마일 티</option>
+                    <option value="당충전 처방 브라우니">당충전 처방 브라우니</option>
+                </select>
+                <input type="text" id="review-content" required placeholder="보건카페에서 느낀 따뜻한 한마디를 남겨주세요!" class="sm:col-span-4 px-4 py-3 rounded-xl bg-obsidian-950 border border-gold-500/25 text-warmcream placeholder-stone-500 focus:outline-none focus:border-gold-400 text-sm">
+                <button type="submit" class="sm:col-span-2 py-3 px-4 rounded-xl bg-gold-400 hover:bg-gold-300 text-obsidian-950 font-bold text-sm transition-colors">
+                    후기 등록
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 5. 문의 섹션 -->
+    <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 bg-obsidian-900/60 border-t border-gold-500/15">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-wider uppercase text-gold-300 bg-gold-500/15 border border-gold-500/30 px-3 py-1 rounded-full">CONTACT & MESSAGE</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-warmcream mt-3">문의 & 메뉴 추천 남기기</h2>
+                <p class="text-stone-400 text-sm sm:text-base mt-2">단체 예약, 새로운 처방 메뉴 아이디어, 응원의 한마디까지 무엇이든 남겨주세요!</p>
+            </div>
+
+            <div class="bg-obsidian-900 rounded-3xl border border-gold-500/25 shadow-xl shadow-black/40 p-6 sm:p-10">
+                <!-- 빠른 연락처 배지 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                    <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-obsidian-850 border border-gold-500/20">
+                        <div class="w-9 h-9 rounded-xl bg-obsidian-950 text-gold-400 border border-gold-500/30 flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-stone-400">매장 직통 문의</div>
+                            <div class="text-sm font-bold text-warmcream">010-1020-2580</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-obsidian-850 border border-gold-500/20">
+                        <div class="w-9 h-9 rounded-xl bg-obsidian-950 text-gold-400 border border-gold-500/30 flex items-center justify-center shadow-sm">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-stone-400">공식 인스타그램 DM</div>
+                            <div class="text-sm font-bold text-warmcream">@bogeon_cafe_1020</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 문의 폼 (외부 DB 없이 현재 페이지 내에서 즉시 접수 확인 가능) -->
+                <form id="inquiry-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="sender-name" class="block text-sm font-bold text-gold-200 mb-1.5">닉네임 또는 이름 <span class="text-gold-400">*</span></label>
+                            <input type="text" id="sender-name" required placeholder="예: 시험기간 고2" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-gold-500/25 text-warmcream placeholder-stone-500 focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 text-sm transition-all">
+                        </div>
+                        <div>
+                            <label for="inquiry-type" class="block text-sm font-bold text-gold-200 mb-1.5">문의 종류</label>
+                            <select id="inquiry-type" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-gold-500/25 text-warmcream focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 text-sm transition-all">
+                                <option value="메뉴 찜 / 방문 문의">메뉴 찜 / 방문 문의</option>
+                                <option value="스터디 모임 / 단체석 문의">스터디 모임 / 단체석 문의</option>
+                                <option value="신메뉴 처방 추천">신메뉴 처방 추천</option>
+                                <option value="기타 궁금한 점">기타 궁금한 점</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="inquiry-message" class="block text-sm font-bold text-gold-200 mb-1.5">내용 <span class="text-gold-400">*</span></label>
+                        <textarea id="inquiry-message" rows="4" required placeholder="궁금한 점이나 찜하고 싶은 메뉴, 오늘의 고민을 편하게 적어주세요!" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-gold-500/25 text-warmcream placeholder-stone-500 focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 text-sm transition-all"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-obsidian-950 font-extrabold text-base shadow-lg shadow-gold-500/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>보건카페에 메시지 보내기</span>
+                    </button>
+                </form>
+
+                <!-- 접수된 문의 미리보기 (현재 세션 메모리에서만 표시, 외부 저장소 미사용) -->
+                <div id="submitted-list-wrapper" class="hidden mt-8 pt-6 border-t border-gold-500/20">
+                    <h3 class="text-sm font-bold text-gold-300 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-envelope-circle-check text-gold-400"></i>
+                        <span>방금 보낸 나의 문의 내역</span>
+                    </h3>
+                    <div id="submitted-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-obsidian-950 border-t border-gold-500/20 text-stone-400 py-10 px-4 sm:px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center justify-center gap-2 text-warmcream font-bold text-lg mb-2">
+                <i class="fa-solid fa-kit-medical text-gold-400"></i>
+                <span>보건카페</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-300 mb-4">
+                “지친 하루, 달콤한 처방이 필요할 땐 보건 카페로 오세요.”
+            </p>
+            <p class="text-xs text-stone-500">
+                © 2026 보건카페 (고등학생 운영 1020 힐링 카페). All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 알림 토스트 메시지 (alert() 대신 사용하는 커스텀 UI) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div class="bg-obsidian-850 border border-gold-400/50 text-warmcream px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-medium whitespace-nowrap">
+            <i class="fa-solid fa-circle-check text-gold-400"></i>
+            <span id="toast-message">알림 메시지</span>
+        </div>
+    </div>
+
+    <script>
+        // 모바일 내비게이션 토글
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 커스텀 토스트 메시지 함수
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2800);
+        }
+
+        // 메뉴 찜하기 기능 (문의 입력란과 연동)
+        function selectPrescription(menuLabel) {
+            const banner = document.getElementById('picked-banner');
+            const nameEl = document.getElementById('picked-menu-name');
+            const messageBox = document.getElementById('inquiry-message');
+
+            nameEl.textContent = menuLabel;
+            banner.classList.remove('hidden');
+
+            // 문의란에 자동으로 텍스트 채워주기
+            messageBox.value = `[메뉴 찜] '${menuLabel}' 처방받고 싶어요! 방문 예정 시간: `;
+            showToast(`'${menuLabel}' 메뉴를 찜했습니다!`);
+        }
+
+        // 주소 복사 기능 (execCommand 사용으로 iframe 환경 호환)
+        function copyAddress() {
+            const addressText = document.getElementById('cafe-address').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = addressText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('도로명 주소가 클립보드에 복사되었습니다!');
+        }
+
+        // 문의 폼 제출 처리 (외부 DB 없이 현재 화면에서 즉시 접수 확인)
+        const inquiryForm = document.getElementById('inquiry-form');
+        const submittedListWrapper = document.getElementById('submitted-list-wrapper');
+        const submittedList = document.getElementById('submitted-list');
+
+        inquiryForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('sender-name').value.trim();
+            const type = document.getElementById('inquiry-type').value;
+            const message = document.getElementById('inquiry-message').value.trim();
+
+            if (!name || !message) return;
+
+            // 화면 내 접수 카드 추가
+            const card = document.createElement('div');
+            card.className = 'p-4 rounded-2xl bg-obsidian-850 border border-gold-500/25 text-sm';
+            card.innerHTML = `
+                <div class="flex items-center justify-between mb-1">
+                    <span class="font-bold text-warmcream">${escapeHTML(name)} <span class="text-xs font-medium text-gold-300 bg-obsidian-950 px-2 py-0.5 rounded-full border border-gold-500/30 ml-1">${escapeHTML(type)}</span></span>
+                    <span class="text-xs text-stone-400">방금 접수됨</span>
+                </div>
+                <p class="text-stone-300 mt-1">${escapeHTML(message)}</p>
+            `;
+
+            submittedListWrapper.classList.remove('hidden');
+            submittedList.prepend(card);
+
+            inquiryForm.reset();
+            showToast('보건카페에 메시지가 전달되었습니다!');
+        });
+
+        // 리뷰 폼 제출 처리 (외부 저장소 없이 현재 세션 화면에 즉시 카드 추가)
+        const reviewForm = document.getElementById('review-form');
+        const reviewCardsGrid = document.getElementById('review-cards-grid');
+
+        reviewForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const author = document.getElementById('review-author').value.trim();
+            const menu = document.getElementById('review-menu').value;
+            const content = document.getElementById('review-content').value.trim();
+
+            if (!author || !content) return;
+
+            const reviewCard = document.createElement('article');
+            reviewCard.className = 'bg-obsidian-900 rounded-3xl border border-gold-400/50 p-6 flex flex-col justify-between shadow-lg shadow-black/30';
+            reviewCard.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-1 text-gold-400 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-gold-300 bg-gold-500/10 px-2.5 py-0.5 rounded-full">${escapeHTML(menu)}</span>
+                    </div>
+                    <p class="text-sm text-stone-200 leading-relaxed mb-4">“${escapeHTML(content)}”</p>
+                </div>
+                <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between text-xs text-stone-400">
+                    <span class="font-bold text-gold-200">${escapeHTML(author)}</span>
+                    <span class="text-gold-400">방금 작성됨</span>
+                </div>
+            `;
+
+            reviewCardsGrid.prepend(reviewCard);
+            reviewForm.reset();
+            showToast('소중한 처방 후기가 등록되었습니다!');
+        });
+
+        // XSS 방지를 위한 간단한 문자열 이스케이프
+        function escapeHTML(str) {
+            return str.replace(/[&<>"']/g, function (match) {
+                const map = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                };
+                return map[match];
+            });
+        }
+    </script>
+</body>
+</html>
